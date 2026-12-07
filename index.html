@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>XV Años Nahomi Yamilet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* Layout: una sola columna vertical de 9:16 (como el video original), centrada en escritorio sobre un fondo desenfocado de la princesa. */
+:root {
+  --night: #0e1828;
+  --night-2: #17263d;
+  --gold: #d9b66a;
+  --gold-soft: #f1deaa;
+  --powder: #a9d4e4;
+  --cream: #f8eed6;
+  --ink: #1d2c47;
+  --font-display: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+img { max-width: 100%; }
+.backdrop {
+  position: fixed; inset: 0; z-index: 0;
+  background: var(--night) url("media/poster-intro.jpg") center / cover no-repeat;
+  filter: blur(36px) saturate(1.1) brightness(.55);
+  transform: scale(1.15);
+}
+.stage {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 480px; margin: 0 auto;
+  background: var(--night);
+  box-shadow: 0 0 80px rgba(0,0,0,.55);
+}
+.scene { position: relative; aspect-ratio: 480 / 854; overflow: hidden; background: var(--night-2); }
+.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.replay {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 0 14px;
+  border: 1px solid rgba(217,182,106,.7); border-radius: 999px;
+  background: rgba(14,24,40,.62); color: var(--gold-soft);
+  font: 500 13px/1 var(--font-ui); letter-spacing: .04em;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.replay:hover { background: rgba(14,24,40,.85); }
+.replay:focus-visible, .sound:focus-visible, .btn:focus-visible { outline: 2px solid var(--powder); outline-offset: 3px; }
+
+.sound {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: max(12px, env(safe-area-inset-right, 0px));
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--gold); border-radius: 999px;
+  background: rgba(14,24,40,.78); color: var(--gold-soft);
+  font: 500 13px/1 var(--font-ui); letter-spacing: .06em;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.sound[aria-pressed="true"] { background: var(--gold); color: var(--night); }
+.sound svg { width: 16px; height: 16px; flex: none; }
+
+/* Botones (ahora en el pie de página) */
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px;
+  border-radius: 999px; text-decoration: none; font: 500 14px/1 var(--font-ui); letter-spacing: .06em;
+}
+.btn.solid { background: var(--gold); color: var(--night); }
+.btn.solid:hover { background: var(--gold-soft); }
+.btn.line { border: 1.5px solid var(--gold); color: var(--gold-soft); }
+.btn.line:hover { background: rgba(217,182,106,.14); }
+
+/* Pie de página */
+.foot {
+  padding: 36px 24px calc(40px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  border-top: 6px double var(--gold);
+  background: var(--night);
+}
+.foot .actions { margin-bottom: 28px; }
+.foot p { margin: 0; font: italic 500 18px/1.4 var(--font-display); color: var(--gold-soft); }
+.foot small { display: block; margin-top: 6px; font: 400 12px/1.4 var(--font-ui); letter-spacing: .12em; color: var(--powder); opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar música">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span id="soundLabel">Música</span>
+</button>
+<audio id="music" src="media/musica.mp3" loop preload="auto"></audio>
+
+<main class="stage">
+
+  <section class="scene" aria-label="Portada: Mis XV años, Nahomi Yamilet">
+    <video id="intro" muted playsinline preload="auto" poster="media/poster-intro.jpg" src="media/princesa-intro.mp4" aria-label="La princesa Nahomi Yamilet entra al salón"></video>
+  </section>
+
+  <section class="scene" aria-label="Oración">
+    <video data-scene muted playsinline preload="metadata" poster="media/poster-oracion.jpg" src="media/oracion.mp4"></video>
+    <button class="replay" type="button" aria-label="Repetir animación">↻ Repetir</button>
+  </section>
+
+  <section class="scene" aria-label="Mis papás">
+    <video data-scene muted playsinline preload="metadata" poster="media/poster-papas.jpg" src="media/papas.mp4"></video>
+    <button class="replay" type="button" aria-label="Repetir animación">↻ Repetir</button>
+  </section>
+
+  <section class="scene" aria-label="Código de vestimenta">
+    <video data-scene muted playsinline preload="metadata" poster="media/poster-vestimenta.jpg" src="media/vestimenta.mp4"></video>
+    <button class="replay" type="button" aria-label="Repetir animación">↻ Repetir</button>
+  </section>
+
+  <section class="scene" aria-label="Fecha y lugar">
+    <video data-scene muted playsinline preload="metadata" poster="media/poster-fecha.jpg" src="media/fecha.mp4"></video>
+    <button class="replay" type="button" aria-label="Repetir animación">↻ Repetir</button>
+  </section>
+
+  <section class="scene" aria-label="Confirma tu asistencia">
+    <video data-scene muted playsinline preload="metadata" poster="media/poster-asistencia.jpg" src="media/asistencia.mp4"></video>
+    <button class="replay" type="button" aria-label="Repetir animación">↻ Repetir</button>
+  </section>
+
+  <section class="scene" aria-label="Cierre: no faltes">
+    <video data-loop muted playsinline loop preload="metadata" poster="media/poster-cierre.jpg" src="media/princesa-cierre.mp4" aria-label="La princesa saluda: ¡No faltes!"></video>
+  </section>
+
+  <footer class="foot">
+    <div class="actions">
+      <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20M%C3%A1laga%2C%20R%C3%ADo%20Colorado%20393%2C%20Hogar%20Moderno%2C%2039580%20Acapulco%20de%20Ju%C3%A1rez%2C%20Guerrero">Cómo llegar</a>
+      <a class="btn line" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV%20A%C3%B1os%20Nahomi%20Yamilet&dates=20261226T200000/20261226T235900&ctz=America/Mexico_City&location=Sal%C3%B3n%20M%C3%A1laga%2C%20R%C3%ADo%20Colorado%20393%2C%20Hogar%20Moderno%2C%2039580%20Acapulco%20de%20Ju%C3%A1rez%2C%20Guerrero&details=Favor%20de%20confirmar%20tu%20asistencia%20para%20enviarte%20el%20pase.">Agregar al calendario</a>
+    </div>
+    <p>Con el amor de mis padres<small>Mis XV años · 26 de diciembre de 2026</small></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  /* Portada: entra una vez y luego repite solo el tramo final, como un gif. */
+  var intro = document.getElementById("intro");
+  var LOOP_A = .0, LOOP_B = 9.45, tick = 0;
+  function watchIntro() {
+    if (intro.currentTime >= LOOP_B) intro.currentTime = LOOP_A;
+    tick = requestAnimationFrame(watchIntro);
+  }
+  intro.addEventListener("play", function () { cancelAnimationFrame(tick); tick = requestAnimationFrame(watchIntro); });
+  intro.addEventListener("pause", function () { cancelAnimationFrame(tick); });
+
+  /* Secciones: arrancan al entrar en pantalla y YA NO se pausan al salir:
+     siguen reproduciéndose aunque el usuario siga bajando. */
+  var scenes = [].slice.call(document.querySelectorAll("video[data-scene]"));
+  var loops = [].slice.call(document.querySelectorAll("video[data-loop]"));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || reduce) return;
+      var v = e.target;
+      if (v === intro || v.hasAttribute("data-loop")) { play(v); return; }
+      if (!v.dataset.seen) { v.currentTime = 0; v.dataset.seen = "1"; }
+      else if (v.ended) { v.currentTime = 0; }
+      play(v);
+    });
+  }, { threshold: 0.55 });
+  [intro].concat(scenes, loops).forEach(function (v) { io.observe(v); });
+
+  document.querySelectorAll(".replay").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.parentNode.querySelector("video");
+      v.currentTime = 0; play(v);
+    });
+    if (reduce) b.textContent = "▶ Reproducir";
+  });
+
+  /* Música: intenta sonar apenas carga la página. Si el navegador la bloquea
+     (lo hacen casi todos hasta que hay un toque/clic), arranca en la primera
+     interacción del usuario. */
+  var music = document.getElementById("music");
+  var sBtn = document.getElementById("sound");
+  var sLabel = document.getElementById("soundLabel");
+  var userPaused = false;
+  function setSound(on) {
+    sBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    sBtn.setAttribute("aria-label", on ? "Silenciar música" : "Activar música");
+    sLabel.textContent = on ? "Sonando" : "Música";
+  }
+  var events = ["pointerup", "mousedown", "touchend", "click", "keydown", "wheel", "scroll", "touchmove"];
+  function detach() {
+    events.forEach(function (n) { window.removeEventListener(n, onGesture, true); });
+  }
+  function startMusic() {
+    if (userPaused) return;
+    music.volume = 0.8;
+    var p = music.play();
+    if (p && p.then) {
+      p.then(function () { setSound(true); detach(); }).catch(function () { setSound(false); });
+    } else { setSound(true); detach(); }
+  }
+  function onGesture(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#sound")) return; /* el botón tiene su propia lógica */
+    startMusic();
+  }
+  events.forEach(function (n) { window.addEventListener(n, onGesture, { capture: true, passive: true }); });
+  startMusic(); /* intento inmediato al entrar */
+  window.addEventListener("pageshow", startMusic);
+
+  sBtn.addEventListener("click", function () {
+    if (music.paused) {
+      userPaused = false;
+      startMusic();
+    } else {
+      userPaused = true;
+      music.pause(); setSound(false);
+    }
+  });
+
+  /* Cuenta regresiva a las 8:00 p.m. del 26 dic 2026 (Acapulco, UTC-6).
+     Solo corre si los elementos existen en la página. */
+  var target = Date.UTC(2026, 11, 27, 2, 0, 0);
+  var el = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"), m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function count() {
+    var t = Math.max(0, target - Date.now()) / 1000;
+    el.d.textContent = Math.floor(t / 86400);
+    el.h.textContent = pad(Math.floor(t % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(t % 3600 / 60));
+    el.s.textContent = pad(Math.floor(t % 60));
+  }
+  if (el.d && el.h && el.m && el.s) { count(); setInterval(count, 1000); }
+})();
+</script>
+
+</body>
+</html>
